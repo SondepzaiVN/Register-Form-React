@@ -1,13 +1,16 @@
 name: Deploy React Vite
 on:
   push:
-    branches: ["main"] # Nếu nhánh chính của bạn tên là master thì sửa thành master
+    branches: ["main"] # Kiểm tra xem repo của bạn là main hay master để sửa cho đúng
 permissions:
   contents: read
   pages: write
   id-token: write
 jobs:
   build_and_deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -26,7 +29,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./dist" # Thư mục sau khi build của Vite
+          path: "./dist"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
